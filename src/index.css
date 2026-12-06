@@ -1,0 +1,8 @@
+#range-control {
+    display: grid;
+    grid: auto / 1fr 1fr;
+}
+
+strong {
+    font-weight: bold;
+}

@@ -1,12 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script def src="./bundle.mjs"></script>
-</head>
-<body>
-    
-</body>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Bundle</title>
+        <link
+            rel="stylesheet"
+            href="https://caretparrot.github.io/papaya-palettes/default.css"
+        />
+        <linK rel="stylesheet" href="./src/index.css">
+        <script type="module" src="./src/index.ts"></script>
+    </head>
+    <body>
+        <h1>Bundle</h1>
+        <div id="range-control">
+            <input id="min-range" type="number" value="1"/>
+            <input id="max-range" type="number" value="10"/>
+        </div>
+        <button id="fill-bundle-button">Fill Bundle</button>
+        <button id="draw-bundle-button">Draw From Bundle</button>
+        <label id="item-count">Item Count: <strong>0</strong></label>
+        <label id="bundle-output">...</label>
+    </body>
 </html>

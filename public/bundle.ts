@@ -1,31 +1,18 @@
 /**
  * A data structure that takes in an array of items. Items are drawn out in a random order.
- * 
- * @template T
  */
-class Bundle {
-    /**
-     * @type {Array<T>}
-     */
+export class Bundle<T> {
     #items;
 
-    /**
-     * 
-     * @param {Array<T> | undefined} items 
-     */
-    constructor(items) {
+    constructor(items: T[]) {
         this.#items = items || [];
         this.#shuffle();
     }
 
     /**
      * Generates a random number between min (inclusive) and max (exclusive).
-     * 
-     * @param {number} min 
-     * @param {number} max 
-     * @returns 
      */
-    #randomInteger(min, max) {
+    #randomInteger(min: number, max: number) {
         return Math.floor(Math.random() * (max - min)) + min;
     }
 
@@ -33,8 +20,8 @@ class Bundle {
      * Shuffles all the items in the data structure into a random order.
      */
     #shuffle() {
-        let temp = JSON.parse(JSON.stringify(this.#items));
-        
+        let temp: T[] = JSON.parse(JSON.stringify(this.#items));
+
         for (let i = 0; i < this.items.length; i++) {
             let indexToMove = this.#randomInteger(0, temp.length);
             this.#items[i] = temp[indexToMove];
@@ -44,17 +31,14 @@ class Bundle {
 
     /**
      * Replaces the items in the bundle with the input items.
-     * 
-     * @param {Array<T>} items 
      */
-    fill(items) {
+    fill(items: T[]) {
         this.#items = items;
+        this.#shuffle();
     }
 
     /**
      * Returns a random item from the bundle.
-     * 
-     * @returns {T | undefined}
      */
     draw() {
         if (this.size === 0) {
@@ -66,19 +50,15 @@ class Bundle {
 
     /**
      * Returns the items in the bundles.
-     * 
-     * @returns {Array<T>}
      */
-    get items() {
+    get items(): Array<T> {
         return this.#items;
     }
 
     /**
      * Returns the number of items in the bundle.
-     * 
-     * @returns {number}
      */
-    get size() {
+    get size(): number {
         return this.#items.length;
     }
 
@@ -87,5 +67,9 @@ class Bundle {
      */
     empty() {
         this.#items = [];
+    }
+
+    add(item: T) {
+        this.#items.splice(this.#randomInteger(0, this.size), 0, item);
     }
 }
